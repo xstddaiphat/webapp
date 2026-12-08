@@ -1,419 +1,646 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="dark scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>XSTD - Xổ Số Đại Phát | Góc Chia Sẻ XSMB</title>
-  <meta
-    name="description"
-    content="Chào bạn, mình là XSTD - Xổ số Đại Phát. Góc nhỏ chia sẻ kiến thức xổ số Thủ Đô hàng ngày và giới thiệu tra cứu kết quả XSMB 18h15 - 18h35 tại Xổ Số Đại Phát."
-  />
-  <link rel="icon" type="image/jpeg" href="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-</head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased selection:bg-amber-400 selection:text-slate-950">
-  <!-- HEADER -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-slate-950/90 backdrop-blur">
-    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
-      <a href="https://xstddaiphat01.web.app/" class="flex items-center gap-3 group">
-        <img
-          src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
-          alt="avatar-xstd-xosodaiphat.jpg"
-          class="w-11 h-11 rounded-full object-cover border-2 border-amber-400/80 group-hover:border-amber-300 transition"
-        />
-        <div>
-          <span class="block text-base sm:text-lg font-bold text-white group-hover:text-amber-300 transition">
-            XSTD - Xổ Số Đại Phát
-          </span>
-          <span class="block text-xs text-slate-400">https://xstddaiphat01.web.app/</span>
-        </div>
-      </a>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XSTD - Xổ Số Đại Phát | Góc Nhỏ Chia Sẻ &amp; Tra Cứu KQXS</title>
+    <link rel="icon" type="image/jpeg" href="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg" alt="avatar-xstd-xosodaiphat.jpg">
 
-      <nav class="flex items-center gap-2.5 sm:gap-3">
-        <a
-          href="https://xstddaiphat01.web.app/"
-          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:text-amber-300 hover:bg-slate-900 transition"
-        >
-          Trang chủ
-        </a>
-        <a
-          href="./admin.html"
-          class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs sm:text-sm transition"
-        >
-          Admin CMS
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8 space-y-10">
-    <!-- BANNER & GIỚI THIỆU -->
-    <section class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-      <div class="relative h-48 sm:h-64 md:h-72 w-full bg-slate-800">
-        <img
-          src="https://cdn.upanhlaylink.com/i/ZjpQiwNV.jpg"
-          alt="banner-xstd-xosodaiphat.jpg"
-          class="w-full h-full object-cover"
-        />
-        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent"></div>
-      </div>
-
-      <div class="px-5 sm:px-8 pb-7 -mt-12 sm:-mt-14 relative z-10">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
-          <div class="flex items-end gap-4">
-            <img
-              src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
-              alt="avatar-xstd-xosodaiphat.jpg"
-              class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover border-4 border-slate-900 bg-slate-800 shadow-xl shrink-0"
-            />
-            <div class="pb-1">
-              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-1">
-                Khung giờ quay 18h15 - 18h35 mỗi chiều
-              </span>
-              <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-white">
-                XSTD - Xổ Số Đại Phát
-              </h1>
-            </div>
-          </div>
-
-          <a
-            href="https://xosodaiphat.com/xsmb-xo-so-mien-bac.html"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm transition shrink-0"
-          >
-            Tra cứu XSMB tại Xổ Số Đại Phát
-          </a>
-        </div>
-
-        <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-200 max-w-4xl">
-          <p>
-            Chào bạn, mình là XSTD - Xổ số Đại Phát đây! Rất vui được gặp gỡ và làm quen với bạn tại góc nhỏ thân thương này.
-          </p>
-          <p>
-            Chiều nào cũng vậy, sau một ngày dài tất bật với đủ thứ chuyện trên đời, cứ tầm chiều muộn là mình lại thấy lòng nôn nao hẳn lên. Cái cảm giác gạt hết mọi bộn bề công việc sang một bên, thong thả pha một ly trà nóng rồi ngồi ngóng chờ từng kết quả nó vừa hồi hộp mà vừa giải trí lạ kỳ.
-          </p>
-          <p>
-            Mình lập trang cá nhân này với mong muốn tạo ra một không gian gần gũi để chia sẻ những kiến thức thú vị, dễ hiểu xoay quanh các kỳ quay thưởng xổ số Thủ Đô hàng ngày. Đồng thời, đây cũng là nơi mình giới thiệu địa chỉ tra cứu kết quả uy tín, nhanh và chính xác tại
-            <a
-              href="https://xosodaiphat.com/xsmb-xo-so-mien-bac.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-amber-300 underline hover:text-amber-200"
-            >
-              Xổ Số Đại Phát (https://xosodaiphat.com/xsmb-xo-so-mien-bac.html)
-            </a>. Cứ đúng khung giờ từ 18h15 đến 18h35 mỗi chiều, bảng kết quả quay tới đâu là hiển thị trực tiếp ngay tới đó, rõ ràng vô cùng. Bạn ghé qua cùng mình uống trà và theo dõi cho xôm tụ nhé!
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DANH SÁCH BÀI VIẾT ĐÃ XUẤT BẢN -->
-    <section id="published-posts-section" class="space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-bold text-white">Bài Viết Đã Xuất Bản</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Cập nhật từ Firestore dành cho mọi người đọc</p>
-        </div>
-        <span id="published-posts-count" class="text-xs px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
-          Đang tải...
-        </span>
-      </div>
-
-      <div id="tag-filter-bar" class="flex flex-wrap items-center gap-2"></div>
-
-      <div id="published-posts-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="col-span-full bg-slate-900 border border-slate-800 rounded-2xl p-6 text-sm text-slate-400">
-          Đang tải danh sách bài viết đã xuất bản...
-        </div>
-      </div>
-    </section>
-
-    <!-- XEM BÀI VIẾT LIÊN QUAN -->
-    <section id="related-posts-section" class="bg-slate-900/80 border border-slate-800 rounded-3xl p-5 sm:p-7 space-y-5">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <h2 class="text-lg sm:text-xl font-bold text-amber-300">Xem Bài Viết Liên Quan</h2>
-          <p class="text-xs sm:text-sm text-slate-400">Danh sách bài viết đã xuất bản gợi ý đọc thêm</p>
-        </div>
-      </div>
-
-      <div id="related-posts-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <p class="text-xs text-slate-400">Đang tải bài viết liên quan...</p>
-      </div>
-    </section>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="border-t border-slate-800 bg-slate-900/70 mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <img
-          src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
-          alt="avatar-xstd-xosodaiphat.jpg"
-          class="w-9 h-9 rounded-full object-cover border border-slate-700"
-        />
-        <div class="text-xs sm:text-sm text-slate-300">
-          <span class="font-semibold text-white">XSTD - Xổ Số Đại Phát</span> •
-          <a href="https://xstddaiphat01.web.app/" class="text-amber-300 hover:underline">xstddaiphat.web.app</a>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-4 text-xs sm:text-sm">
-        <a
-          href="https://www.pinterest.com/xstddaiphat/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 font-medium transition"
-        >
-          Pinterest
-        </a>
-        <a
-          href="https://www.twitch.tv/xstddaiphat"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 font-medium transition"
-        >
-          Twitch
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    const DEFAULT_THUMB_URL = "https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg";
-    const LOCAL_POSTS_KEY = "xstddaiphat_published_posts";
-
-    const postsListEl = document.getElementById("published-posts-list");
-    const relatedListEl = document.getElementById("related-posts-list");
-    const tagBarEl = document.getElementById("tag-filter-bar");
-    const postsCountEl = document.getElementById("published-posts-count");
-
-    let publishedPosts = [];
-    let selectedTag = "";
-
-    function escapeHtml(value) {
-      return String(value || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function normalizeTags(rawTags) {
-      if (Array.isArray(rawTags)) {
-        return rawTags.map((t) => String(t).trim()).filter(Boolean);
-      }
-      if (typeof rawTags === "string") {
-        return rawTags.split(",").map((t) => t.trim()).filter(Boolean);
-      }
-      return [];
-    }
-
-    function toExcerpt(content, maxLength = 125) {
-      let html = String(content || "");
-      if (window.marked && typeof window.marked.parse === "function") {
-        html = window.marked.parse(html, { mangle: false, headerIds: false });
-      }
-      const container = document.createElement("div");
-      container.innerHTML = html;
-      const text = (container.textContent || container.innerText || "").trim().replace(/\s+/g, " ");
-      return text.length > maxLength ? text.slice(0, maxLength).trim() + "..." : text;
-    }
-
-    function getThumbUrl(post) {
-      const thumb = post && typeof post.thumb === "string" ? post.thumb.trim() : "";
-      return thumb || DEFAULT_THUMB_URL;
-    }
-
-    function getPostHref(post) {
-      const slug = post && post.slug ? String(post.slug).trim().replace(/^\/+/, "") : "";
-      return slug ? `/bai-viet/${encodeURIComponent(slug)}` : "#";
-    }
-
-    function readLocalFallbackPosts() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(LOCAL_POSTS_KEY) || "[]");
-        return Array.isArray(raw) ? raw : [];
-      } catch {
-        return [];
-      }
-    }
-
-    async function fetchPublishedPosts() {
-      let items = [];
-      try {
-        const response = await fetch("/api/posts", {
-          method: "GET",
-          headers: { Accept: "application/json" }
-        });
-        if (response.ok) {
-          const data = await response.json();
-          if (Array.isArray(data)) {
-            items = data;
-          } else if (data && Array.isArray(data.posts)) {
-            items = data.posts;
-          }
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fefce8',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            900: '#713f12',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(245, 158, 11, 0.3)' },
+                            '100%': { boxShadow: '0 0 30px rgba(245, 158, 11, 0.8)' }
+                        }
+                    }
+                }
+            }
         }
-      } catch (error) {
-        console.warn("Không thể gọi GET /api/posts, dùng dữ liệu dự phòng nếu có:", error);
-      }
+    </script>
 
-      if (!items.length) {
-        items = readLocalFallbackPosts();
-      }
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-      return items
-        .filter((post) => post && (post.status === "published" || !post.status))
-        .map((post) => ({
-          ...post,
-          tags: normalizeTags(post.tags)
-        }));
-    }
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    function renderTagFilters() {
-      const tagSet = new Set();
-      publishedPosts.forEach((post) => {
-        (post.tags || []).forEach((tag) => tagSet.add(tag));
-      });
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fef08a 0%, #f59e0b 50%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
 
-      const tags = ["", ...Array.from(tagSet)];
-      tagBarEl.innerHTML = tags
-        .map((tag) => {
-          const active = tag === selectedTag;
-          const label = tag ? `#${tag}` : "Tất cả";
-          const classes = active
-            ? "bg-amber-400 text-slate-950 font-semibold border-amber-400"
-            : "bg-slate-900 text-slate-300 hover:text-white hover:border-slate-700 border-slate-800";
-          return `
-            <button
-              type="button"
-              data-filter-tag="${escapeHtml(tag)}"
-              class="px-3 py-1.5 rounded-xl border text-xs transition cursor-pointer ${classes}"
-            >
-              ${escapeHtml(label)}
-            </button>
-          `;
-        })
-        .join("");
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-      tagBarEl.querySelectorAll("[data-filter-tag]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedTag = btn.getAttribute("data-filter-tag") || "";
-          renderTagFilters();
-          renderMainPosts();
-        });
-      });
-    }
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
 
-    function renderMainPosts() {
-      const filtered = selectedTag
-        ? publishedPosts.filter((post) => (post.tags || []).includes(selectedTag))
-        : publishedPosts;
+                <!-- Logo & Brand -->
+                <a href="https://xstddaiphat01.web.app/" class="flex items-center gap-3.5 group">
+                    <div class="relative">
+                        <img src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
+                             alt="avatar-xstd-xosodaiphat.jpg"
+                             class="w-11 h-11 rounded-full object-cover border-2 border-amber-500/80 group-hover:scale-105 transition-transform duration-300 shadow-lg shadow-amber-500/20">
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold tracking-tight text-white group-hover:text-amber-400 transition-colors">XSTD - Xổ Số Đại Phát</span>
+                        <span class="text-xs text-slate-400 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-amber-400 text-[10px]"></i> Blog Cá Nhân &amp; Tra cứu KQXS
+                        </span>
+                    </div>
+                </a>
 
-      postsCountEl.textContent = `${filtered.length} bài viết`;
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-2 bg-slate-900/60 p-1.5 rounded-full border border-slate-800">
+                    <a href="https://xstddaiphat01.web.app/" class="px-4 py-2 text-sm font-semibold text-slate-950 bg-amber-400 rounded-full shadow-sm shadow-amber-500/30">Trang chủ</a>
+                    <a href="#bai-viet" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-amber-400 rounded-full transition">Bài viết</a>
+                    <a href="./admin.html" class="px-4 py-2 text-sm font-medium text-amber-300 hover:text-amber-200 rounded-full transition">Admin CMS</a>
+                </nav>
 
-      if (!filtered.length) {
-        postsListEl.innerHTML = `
-          <div class="col-span-full bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-2">
-            <p class="text-sm font-medium text-slate-200">Chưa có bài viết đã xuất bản nào.</p>
-            <p class="text-xs text-slate-400">Hãy xuất bản bài viết từ trang quản trị hoặc kiểm tra endpoint GET /api/posts.</p>
-          </div>
-        `;
-        return;
-      }
+                <!-- Mobile menu button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
 
-      postsListEl.innerHTML = filtered
-        .map((post) => {
-          const href = getPostHref(post);
-          const thumb = getThumbUrl(post);
-          const tagsHtml = (post.tags || [])
-            .map((tag) => `<span class="px-2 py-0.5 rounded-md bg-slate-800 text-amber-300 text-[11px]">#${escapeHtml(tag)}</span>`)
-            .join("");
-
-          return `
-            <article class="bg-slate-900 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden flex flex-col transition group">
-              <a href="${href}" class="block overflow-hidden bg-slate-800">
-                <img
-                  src="${escapeHtml(thumb)}"
-                  alt="${escapeHtml(post.title || "blog.jpg")}"
-                  class="w-full h-48 object-cover group-hover:scale-105 transition duration-300"
-                />
-              </a>
-              <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                <div class="space-y-2.5">
-                  ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ""}
-                  <h3 class="text-base sm:text-lg font-bold text-white leading-snug">
-                    <a href="${href}" class="hover:text-amber-300 transition">
-                      ${escapeHtml(post.title || "Bài viết")}
-                    </a>
-                  </h3>
-                  <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                    ${escapeHtml(toExcerpt(post.content))}
-                  </p>
-                </div>
-                <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between">
-                  <a
-                    href="${href}"
-                    class="text-xs sm:text-sm font-semibold text-amber-300 hover:text-amber-200 transition"
-                  >
-                    Đọc tiếp →
-                  </a>
-                </div>
-              </div>
-            </article>
-          `;
-        })
-        .join("");
-    }
-
-    function renderRelatedPosts() {
-      const relatedItems = publishedPosts.slice(0, 4);
-
-      if (!relatedItems.length) {
-        relatedListEl.innerHTML = `
-          <div class="col-span-full text-xs sm:text-sm text-slate-400">
-            Chưa có bài viết đã xuất bản để hiển thị trong mục xem bài viết liên quan.
-          </div>
-        `;
-        return;
-      }
-
-      relatedListEl.innerHTML = relatedItems
-        .map((post) => {
-          const href = getPostHref(post);
-          const thumb = getThumbUrl(post);
-          return `
-            <a
-              href="${href}"
-              class="bg-slate-950 border border-slate-800 hover:border-amber-400/50 rounded-2xl overflow-hidden flex flex-col transition group"
-            >
-              <img
-                src="${escapeHtml(thumb)}"
-                alt="${escapeHtml(post.title || "blog.jpg")}"
-                class="w-full h-32 object-cover group-hover:scale-105 transition duration-300"
-              />
-              <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-                <h3 class="text-sm font-semibold text-white group-hover:text-amber-300 line-clamp-2 transition">
-                  ${escapeHtml(post.title || "Bài viết liên quan")}
-                </h3>
-                <span class="text-[11px] text-amber-300 font-medium">Xem bài viết →</span>
-              </div>
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 bg-slate-950/95 px-4 pt-3 pb-6 space-y-3">
+            <a href="https://xstddaiphat01.web.app/" class="block px-3 py-2 rounded-lg text-base font-semibold text-slate-950 bg-amber-400">Trang chủ</a>
+            <a href="#bai-viet" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-900">Bài viết</a>
+            <a href="#about" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-300 hover:bg-slate-900">Giới thiệu</a>
+            <a href="./admin.html" class="block px-3 py-2 rounded-lg text-base font-medium text-amber-300 hover:bg-slate-900">Admin CMS</a>
+            <a href="https://xosodaiphat.com/xsmb-xo-so-mien-bac.html" target="_blank" rel="noopener noreferrer" class="block text-center w-full mt-2 px-4 py-3 rounded-xl font-semibold text-sm text-slate-950 bg-gradient-to-r from-amber-400 to-amber-500">
+                <i class="fa-solid fa-bolt text-slate-950 mr-2"></i> Tra cứu Xổ Số Đại Phát
             </a>
-          `;
-        })
-        .join("");
-    }
+        </div>
+    </header>
 
-    async function initHomePage() {
-      publishedPosts = await fetchPublishedPosts();
-      renderTagFilters();
-      renderMainPosts();
-      renderRelatedPosts();
-    }
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12" id="trang-chu">
 
-    document.addEventListener("DOMContentLoaded", initHomePage);
-  </script>
+        <!-- Hero Banner Section -->
+        <section class="relative rounded-3xl overflow-hidden glass-panel border border-slate-800/80 shadow-2xl">
+            <!-- Background Banner Image -->
+            <div class="relative h-64 sm:h-80 md:h-[380px] w-full overflow-hidden">
+                <img src="https://cdn.upanhlaylink.com/i/ZjpQiwNV.jpg"
+                     alt="banner-xstd-xosodaiphat.jpg"
+                     width="1280"
+                     height="720"
+                     class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-1000">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent"></div>
+                <div class="absolute inset-0 bg-amber-950/10 mix-blend-overlay"></div>
+            </div>
+
+            <!-- Profile Info Bar Overlapping -->
+            <div class="relative px-6 pb-8 pt-0 sm:px-10 flex flex-col md:flex-row items-center md:items-end gap-6 -mt-20 sm:-mt-24">
+
+                <!-- Avatar with Glowing Neon Border -->
+                <div class="relative group flex-shrink-0">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 rounded-full blur opacity-75 group-hover:opacity-100 transition duration-500 animate-pulse-slow"></div>
+                    <img src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
+                         alt="avatar-xstd-xosodaiphat.jpg"
+                         class="relative w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover border-4 border-slate-950 shadow-2xl">
+                    <span class="absolute bottom-2 right-2 w-6 h-6 bg-emerald-500 border-4 border-slate-950 rounded-full flex items-center justify-center text-[10px] text-white font-bold" title="Trạng thái: Trực tuyến">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                </div>
+
+                <!-- Text Info -->
+                <div class="flex-1 text-center md:text-left space-y-2">
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 backdrop-blur-md">
+                            <i class="fa-solid fa-mug-hot mr-1"></i> Góc Nhỏ Xổ Số Thủ Đô
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20 backdrop-blur-md">
+                            <i class="fa-solid fa-calendar-check mr-1"></i> Trực tiếp mỗi chiều 18h15 - 18h35
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+                        XSTD - Xổ Số Đại Phát
+                    </h1>
+
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl font-normal leading-relaxed">
+                        Không gian gần gũi chia sẻ kiến thức quay thưởng xổ số Thủ Đô hàng ngày và tra cứu kết quả trực tiếp 18h15 - 18h35.
+                    </p>
+                </div>
+
+                <!-- Action Button in Hero -->
+                <div class="flex items-center gap-3 w-full md:w-auto justify-center">
+                    <a href="https://xstddaiphat01.web.app/" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-200 hover:text-white hover:border-slate-500 transition flex items-center gap-2">
+                        <i class="fa-solid fa-globe text-amber-400"></i>
+                        <span>xstddaiphat.web.app</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story & Main Narrative Section -->
+        <section id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Main Story Card (8 Cols) -->
+            <div class="lg:col-span-8 glass-panel rounded-3xl p-6 sm:p-10 border border-slate-800/80 space-y-6 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Section Header -->
+                <div class="flex items-center gap-3 border-b border-slate-800/80 pb-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+                        <i class="fa-solid fa-mug-hot"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-bold text-white">Góc nhỏ</h2>
+                        <p class="text-xs text-slate-400">Tâm sự chiều muộn cùng XSTD - Xổ số Đại Phát</p>
+                    </div>
+                </div>
+
+                <!-- Story Text Content -->
+                <div class="space-y-5 text-slate-200 text-base sm:text-lg leading-relaxed font-normal">
+                    <p class="first-letter:text-5xl first-letter:font-extrabold first-letter:text-amber-400 first-letter:mr-3 first-letter:float-left first-letter:leading-none">
+                        Chào bạn, mình là <strong class="text-white font-semibold">XSTD - Xổ số Đại Phát</strong> đây! Rất vui được gặp gỡ và làm quen với bạn tại góc nhỏ thân thương này.
+                    </p>
+
+                    <p>
+                        Chiều nào cũng vậy, sau một ngày dài tất bật với đủ thứ chuyện trên đời, cứ tầm chiều muộn là mình lại thấy lòng nôn nao hẳn lên. Cái cảm giác gạt hết mọi bộn bề công việc sang một bên, thong thả pha một ly trà nóng rồi ngồi ngóng chờ từng kết quả nó vừa hồi hộp mà vừa giải trí lạ kỳ.
+                    </p>
+
+                    <div class="p-5 rounded-2xl bg-slate-900/80 border-l-4 border-amber-500 my-6 shadow-inner space-y-2">
+                        <p class="text-slate-200 italic font-medium">
+                            "Mình lập trang cá nhân này với mong muốn tạo ra một không gian gần gũi để chia sẻ những kiến thức thú vị, dễ hiểu xoay quanh các kỳ quay thưởng xổ số Thủ Đô hàng ngày."
+                        </p>
+                    </div>
+
+                    <p>
+                        Đồng thời, đây cũng là nơi mình giới thiệu địa chỉ tra cứu kết quả uy tín, nhanh và chính xác tại
+                        <a href="https://xosodaiphat.com/xsmb-xo-so-mien-bac.html" target="_blank" rel="noopener noreferrer" class="text-amber-400 underline hover:text-amber-300 font-semibold">
+                            Xổ Số Đại Phát (https://xosodaiphat.com/xsmb-xo-so-mien-bac.html)
+                        </a>.
+                        Cứ đúng khung giờ từ <span class="px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 font-semibold text-sm">18h15 đến 18h35 mỗi chiều</span>, bảng kết quả quay tới đâu là hiển thị trực tiếp ngay tới đó, rõ ràng vô cùng. Bạn ghé qua cùng mình uống trà và theo dõi cho xôm tụ nhé!
+                    </p>
+                </div>
+
+                <!-- Interactive Author Signature -->
+                <div class="pt-6 border-t border-slate-800/80 flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <img src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg" alt="avatar-xstd-xosodaiphat.jpg" class="w-10 h-10 rounded-full border border-amber-500/50 object-cover">
+                        <div>
+                            <span class="block text-sm font-bold text-white">XSTD - Xổ số Đại Phát</span>
+                            <span class="block text-xs text-slate-400">Tác giả &amp; Cập nhật viên</span>
+                        </div>
+                    </div>
+                    <button id="like-btn" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-amber-400 hover:border-amber-500/30 transition text-sm cursor-pointer">
+                        <i class="fa-regular fa-heart text-amber-500"></i>
+                        <span id="like-count">142</span> Thích
+                    </button>
+                </div>
+            </div>
+
+            <!-- Golden Hour Banner / Countdown Widget (4 Cols) -->
+            <div class="lg:col-span-4 space-y-6">
+
+                <!-- Live Status & Countdown Card -->
+                <div class="glass-panel rounded-3xl p-6 border border-slate-800/80 relative overflow-hidden space-y-6">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            KHUNG GIỜ QUAY THƯỞNG TRỰC TIẾP
+                        </span>
+                        <span class="text-xs text-slate-400">Mỗi chiều</span>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-1">Trực Tiếp Xổ Số Thủ Đô</h3>
+                        <p class="text-xs text-slate-400">Xổ Số Miền Bắc (XSMB) Hàng Ngày</p>
+                    </div>
+
+                    <!-- Highlighted Time Box -->
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-950/40 to-slate-900 border border-amber-500/30 text-center space-y-1">
+                        <span class="text-xs uppercase tracking-wider text-amber-300 font-semibold">Thời gian mở thưởng</span>
+                        <div class="text-3xl font-black text-amber-400 tracking-tight gold-gradient-text">
+                            18:15 - 18:35
+                        </div>
+                        <p class="text-[11px] text-slate-400">Quay tới đâu hiển thị trực tiếp tới đó</p>
+                    </div>
+
+                    <!-- Dynamic Countdown Clock to Next 18:15 -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between text-xs text-slate-400">
+                            <span>Đếm ngược đến khung giờ 18h15:</span>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2 text-center" id="countdown-timer">
+                            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+                                <span class="block text-lg font-bold text-white" id="cd-days">00</span>
+                                <span class="text-[10px] text-slate-500">Ngày</span>
+                            </div>
+                            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+                                <span class="block text-lg font-bold text-white" id="cd-hours">00</span>
+                                <span class="text-[10px] text-slate-500">Giờ</span>
+                            </div>
+                            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+                                <span class="block text-lg font-bold text-white" id="cd-mins">00</span>
+                                <span class="text-[10px] text-slate-500">Phút</span>
+                            </div>
+                            <div class="bg-slate-900 p-2 rounded-xl border border-slate-800">
+                                <span class="block text-lg font-bold text-amber-400" id="cd-secs">00</span>
+                                <span class="text-[10px] text-slate-500">Giây</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Link Button -->
+                    <a href="https://xosodaiphat.com/xsmb-xo-so-mien-bac.html" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-center text-slate-950 bg-amber-400 hover:bg-amber-300 transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                        <span>Tra Cứu Tại Xổ Số Đại Phát</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Published Articles Section (GET /api/posts) -->
+        <section id="bai-viet" class="space-y-6">
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-newspaper text-amber-400 text-xl"></i>
+                        <span>Bài Viết Đã Xuất Bản</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Danh sách bài viết từ Firestore dành cho mọi người đọc</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="published-posts-count" class="text-xs font-semibold text-slate-400">Đang tải...</span>
+                    <a href="./admin.html" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition flex items-center gap-1">
+                        <span>Quản trị bài viết</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Articles Grid 3 Columns -->
+            <div id="published-posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="col-span-full glass-card rounded-2xl p-6 text-sm text-slate-400">
+                    Đang tải danh sách bài viết đã xuất bản...
+                </div>
+            </div>
+        </section>
+
+        <!-- Related Published Articles Section -->
+        <section id="bai-viet-lien-quan" class="space-y-6">
+
+            <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-white flex items-center gap-2.5">
+                        <i class="fa-solid fa-layer-group text-amber-400 text-xl"></i>
+                        <span>Xem Bài Viết Liên Quan</span>
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Tổng hợp bài viết đã xuất bản gợi ý đọc thêm</p>
+                </div>
+            </div>
+
+            <div id="related-posts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="col-span-full glass-card rounded-2xl p-5 text-sm text-slate-400">
+                    Đang tải bài viết liên quan...
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 py-8 text-slate-400 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">&copy; 2026 XSTD - Xổ Số Đại Phát. All rights reserved.</p>
+
+            <!-- Social Links -->
+            <div class="flex items-center space-x-3">
+                <a href="https://www.pinterest.com/xstddaiphat/" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-medium text-slate-200 hover:text-amber-400 transition flex items-center gap-2" title="Pinterest">
+                    <i class="fa-brands fa-pinterest text-rose-400"></i>
+                    <span>Pinterest</span>
+                </a>
+                <a href="https://www.twitch.tv/xstddaiphat" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/40 text-xs font-medium text-slate-200 hover:text-amber-400 transition flex items-center gap-2" title="Twitch">
+                    <i class="fa-brands fa-twitch text-purple-400"></i>
+                    <span>Twitch</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Embedded Interactive JavaScript -->
+    <script>
+        const DEFAULT_RELATED_THUMB = "https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg";
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function stripMarkdownAndHtml(raw) {
+            const cleaned = String(raw || "")
+                .replace(/<[^>]*>/g, " ")
+                .replace(/[#*_`>-]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+            return cleaned;
+        }
+
+        function makeExcerpt(raw, maxLen = 125) {
+            const text = stripMarkdownAndHtml(raw);
+            return text.length > maxLen ? text.slice(0, maxLen).trim() + "..." : text;
+        }
+
+        function getPostUrl(post) {
+            const slug = post && post.slug ? String(post.slug).trim().replace(/^\/+/, "") : "";
+            return slug ? `/bai-viet/${encodeURIComponent(slug)}` : "#";
+        }
+
+        function parseTags(rawTags) {
+            if (Array.isArray(rawTags)) return rawTags.map((t) => String(t).trim()).filter(Boolean);
+            if (typeof rawTags === "string") return rawTags.split(",").map((t) => t.trim()).filter(Boolean);
+            return [];
+        }
+
+        async function loadPublishedPosts() {
+            const gridEl = document.getElementById("published-posts-grid");
+            const relatedEl = document.getElementById("related-posts-grid");
+            const countEl = document.getElementById("published-posts-count");
+
+            try {
+                const res = await fetch("/api/posts", {
+                    method: "GET",
+                    headers: { "Accept": "application/json" }
+                });
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status}`);
+                }
+                const data = await res.json();
+                const rawList = Array.isArray(data) ? data : (Array.isArray(data.posts) ? data.posts : []);
+                const published = rawList.filter((post) => post && (post.status === "published" || post.published === true || !post.status));
+
+                if (countEl) {
+                    countEl.textContent = `${published.length} bài viết`;
+                }
+
+                if (!published.length) {
+                    if (gridEl) {
+                        gridEl.innerHTML = `
+                            <div class="col-span-full glass-card rounded-2xl p-6 text-sm text-slate-400">
+                                Chưa có bài viết đã xuất bản nào.
+                            </div>
+                        `;
+                    }
+                    if (relatedEl) {
+                        relatedEl.innerHTML = `
+                            <div class="col-span-full glass-card rounded-2xl p-5 text-sm text-slate-400">
+                                Chưa có bài viết liên quan.
+                            </div>
+                        `;
+                    }
+                    return;
+                }
+
+                if (gridEl) {
+                    gridEl.innerHTML = published.map((post) => {
+                        const title = post.title || "Bài viết";
+                        const href = getPostUrl(post);
+                        const thumb = (post.thumb && String(post.thumb).trim()) || DEFAULT_RELATED_THUMB;
+                        const tags = parseTags(post.tags);
+                        const tagsHtml = tags.map((t) => `
+                            <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 text-[11px] font-medium">#${escapeHtml(t)}</span>
+                        `).join("");
+
+                        return `
+                            <article class="glass-card rounded-2xl overflow-hidden border border-slate-800/80 hover:border-amber-500/50 transition-all duration-300 flex flex-col group">
+                                <a href="${href}" class="relative aspect-video w-full overflow-hidden bg-slate-900 block">
+                                    <img src="${escapeHtml(thumb)}"
+                                         alt="${escapeHtml(title)}"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </a>
+
+                                <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                                    <div class="space-y-2">
+                                        ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ""}
+                                        <h3 class="text-lg font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2">
+                                            <a href="${href}">${escapeHtml(title)}</a>
+                                        </h3>
+                                        <p class="text-xs text-slate-300 line-clamp-3 leading-relaxed">
+                                            ${escapeHtml(makeExcerpt(post.content || post.excerpt || ""))}
+                                        </p>
+                                    </div>
+
+                                    <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                                        <span class="text-slate-400 font-medium">Tác giả: <strong class="text-slate-200">XSTD Đại Phát</strong></span>
+                                        <a href="${href}" class="text-amber-400 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                            Đọc tiếp <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        `;
+                    }).join("");
+                }
+
+                if (relatedEl) {
+                    const relatedList = published.slice(0, 8);
+                    relatedEl.innerHTML = relatedList.map((post) => {
+                        const title = post.title || "Bài viết liên quan";
+                        const href = getPostUrl(post);
+                        return `
+                            <a href="${href}" class="glass-card rounded-2xl overflow-hidden border border-slate-800/80 hover:border-amber-500/50 transition-all duration-300 flex flex-col group">
+                                <div class="relative aspect-video w-full overflow-hidden bg-slate-900">
+                                    <img src="${DEFAULT_RELATED_THUMB}"
+                                         alt="blog.jpg"
+                                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                </div>
+                                <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+                                    <h3 class="text-sm font-bold text-white group-hover:text-amber-300 transition-colors line-clamp-2">
+                                        ${escapeHtml(title)}
+                                    </h3>
+                                    <span class="text-xs text-amber-400 font-semibold inline-flex items-center gap-1">
+                                        Xem bài <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                                    </span>
+                                </div>
+                            </a>
+                        `;
+                    }).join("");
+                }
+            } catch (err) {
+                if (countEl) countEl.textContent = "0 bài viết";
+                if (gridEl) {
+                    gridEl.innerHTML = `
+                        <div class="col-span-full glass-card rounded-2xl p-6 text-sm text-slate-400">
+                            Không thể tải danh sách bài viết lúc này (${escapeHtml(err.message || "Lỗi kết nối")}).
+                        </div>
+                    `;
+                }
+                if (relatedEl) {
+                    relatedEl.innerHTML = `
+                        <div class="col-span-full glass-card rounded-2xl p-5 text-sm text-slate-400">
+                            Không thể tải bài viết liên quan.
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+
+            // Toast Notification Helper
+            function showToast(message) {
+                const container = document.getElementById('toast-container');
+                if (!container) return;
+
+                const toast = document.createElement('div');
+                toast.className = 'pointer-events-auto px-4 py-3 rounded-xl shadow-2xl text-xs font-semibold flex items-center gap-2 border transition-all duration-300 transform translate-y-2 opacity-0 bg-slate-900 text-amber-400 border-amber-500/40';
+                toast.innerHTML = `
+                    <i class="fa-solid fa-circle-check text-amber-400"></i>
+                    <span>${escapeHtml(message)}</span>
+                `;
+
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-2', 'opacity-0');
+                }, 10);
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-2', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // Interactive Like Button
+            const likeBtn = document.getElementById('like-btn');
+            const likeCountEl = document.getElementById('like-count');
+            let liked = false;
+            let count = 142;
+
+            if (likeBtn && likeCountEl) {
+                likeBtn.addEventListener('click', () => {
+                    if (!liked) {
+                        count++;
+                        liked = true;
+                        likeBtn.classList.add('text-amber-400', 'border-amber-500/50', 'bg-amber-500/10');
+                        likeBtn.querySelector('i').classList.replace('fa-regular', 'fa-solid');
+                        showToast('Cảm ơn bạn đã yêu thích góc nhỏ của XSTD - Xổ Số Đại Phát!');
+                    } else {
+                        count--;
+                        liked = false;
+                        likeBtn.classList.remove('text-amber-400', 'border-amber-500/50', 'bg-amber-500/10');
+                        likeBtn.querySelector('i').classList.replace('fa-solid', 'fa-regular');
+                    }
+                    likeCountEl.textContent = count;
+                });
+            }
+
+            // Countdown to Daily 18:15
+            function updateCountdown() {
+                const now = new Date();
+                const target = new Date();
+                target.setHours(18, 15, 0, 0);
+
+                if (now >= target) {
+                    target.setDate(target.getDate() + 1);
+                }
+
+                const diff = target - now;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / 1000 / 60) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+
+            setInterval(updateCountdown, 1000);
+            updateCountdown();
+
+            // Load published posts from GET /api/posts
+            loadPublishedPosts();
+        });
+    </script>
 </body>
 </html>
