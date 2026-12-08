@@ -3,263 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản Trị CMS - XSTD Đại Phát</title>
+  <title>Đăng nhập Quản trị viên - XSTD Đại Phát</title>
+  <link rel="icon" type="image/jpeg" href="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
-  <!-- MÀN HÌNH ĐĂNG NHẬP -->
+<body class="bg-[#fdf6f0] text-slate-800 min-h-screen antialiased">
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP QUẢN TRỊ VIÊN -->
   <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4">
-    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-2xl">
-      <div class="text-center mb-6">
-        <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-lg">
-          XSTD
-        </div>
-        <h1 class="text-xl font-bold text-white">Đăng Nhập Quản Trị CMS</h1>
-        <p class="text-xs text-slate-400 mt-1">
-          XSTD - Xổ số Đại Phát • Nhập mật khẩu quản trị
+    <div class="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+      <div class="flex items-center justify-between">
+        <a href="https://xstddaiphat01.web.app/" class="text-sm font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+          <span>←</span>
+          <span>Trang chủ</span>
+        </a>
+        <img src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg" alt="avatar-xstd-xosodaiphat.jpg" class="w-10 h-10 rounded-xl object-cover border border-slate-200" />
+      </div>
+
+      <div class="space-y-1.5">
+        <h1 class="text-2xl font-bold text-slate-900">Đăng nhập Quản trị viên</h1>
+        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+          Chỉ tài khoản Admin đã xác thực qua Firebase Authentication mới có quyền đăng bài, chỉnh sửa và quản lý bài viết trên hệ thống.
         </p>
       </div>
 
       <form id="login-form" class="space-y-4">
         <div>
-          <label for="admin-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-2">
-            Mật khẩu
-          </label>
-          <div class="relative">
-            <input
-              id="admin-password"
-              type="password"
-              required
-              autocomplete="current-password"
-              placeholder="Nhập mật khẩu Admin..."
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-3 pr-14 text-sm text-white placeholder-slate-500"
-            />
-            <button
-              type="button"
-              id="toggle-password-btn"
-              class="absolute inset-y-0 right-0 px-3 text-slate-400 hover:text-slate-200 text-xs font-medium cursor-pointer"
-            >
-              Hiện
-            </button>
-          </div>
-          <p id="login-error" class="hidden text-xs text-rose-400 mt-2">
-            Mật khẩu không chính xác. Vui lòng thử lại.
-          </p>
+          <label for="admin-email" class="block text-xs font-semibold text-slate-700 mb-1.5">Email quản trị</label>
+          <input
+            id="admin-email"
+            type="email"
+            required
+            placeholder="kqxsmnxosodaiphat@gmail.com"
+            class="w-full rounded-xl bg-white border border-slate-300 focus:border-orange-500 focus:outline-none px-3.5 py-2.5 text-sm text-slate-900"
+          />
         </div>
+
+        <div>
+          <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Mật khẩu</label>
+          <input
+            id="admin-password"
+            type="password"
+            required
+            placeholder="Nhập mật khẩu Admin"
+            class="w-full rounded-xl bg-white border border-slate-300 focus:border-orange-500 focus:outline-none px-3.5 py-2.5 text-sm text-slate-900"
+          />
+        </div>
+
+        <p id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg p-2.5"></p>
 
         <button
           type="submit"
-          class="w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold py-3 text-sm transition cursor-pointer"
+          class="w-full rounded-xl bg-[#f25c22] hover:bg-[#e04e16] text-white font-semibold py-2.5 text-sm transition cursor-pointer"
         >
-          Đăng nhập
+          Đăng nhập bằng Email &amp; Mật khẩu
         </button>
       </form>
 
-      <div class="mt-5 pt-4 border-t border-slate-800 text-center">
-        <a href="./index.html" class="text-xs text-slate-400 hover:text-amber-300 transition">
-          ← Quay lại trang chủ
-        </a>
+      <div class="relative flex items-center justify-center">
+        <div class="border-t border-slate-200 w-full"></div>
+        <span class="bg-white px-3 text-xs text-slate-400 shrink-0">Hoặc đăng nhập nhanh</span>
+        <div class="border-t border-slate-200 w-full"></div>
       </div>
+
+      <button
+        type="button"
+        id="google-login-btn"
+        class="w-full rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-semibold py-2.5 text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+      >
+        <span>🔑</span>
+        <span>Đăng nhập bằng Google Admin</span>
+      </button>
     </div>
   </div>
 
-  <!-- GIAO DIỆN CMS -->
-  <div id="cms-panel" class="hidden max-w-6xl mx-auto p-4 sm:p-6 space-y-6">
-    <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-4">
-      <div>
-        <h2 class="text-lg font-bold text-white">CMS XSTD Đại Phát</h2>
-        <p class="text-xs text-slate-400">Soạn thảo Markdown / HTML & quản lý bài viết</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
-          id="export-json-btn"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-emerald-300 transition cursor-pointer"
-        >
-          Xuất JSON
-        </button>
-        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-sky-300 transition cursor-pointer">
-          Nhập JSON
-          <input id="import-json-input" type="file" accept="application/json" class="hidden" />
-        </label>
-        <a
-          href="./index.html"
-          class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200 transition"
-        >
-          Xem trang chủ
-        </a>
-        <button
-          type="button"
-          id="logout-btn"
-          class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-semibold text-rose-300 transition cursor-pointer"
-        >
-          Đăng xuất
-        </button>
-      </div>
-    </header>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- FORM SOẠN / SỬA BÀI -->
-      <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 id="form-heading" class="text-base font-semibold text-amber-300">Tạo Bài Viết Mới</h3>
-          <button
-            type="button"
-            id="reset-form-btn"
-            class="text-xs text-slate-400 hover:text-white underline cursor-pointer"
-          >
-            Làm mới form
+  <!-- GIAO DIỆN QUẢN TRỊ CMS SAU KHI ĐĂNG NHẬP -->
+  <div id="cms-panel" class="hidden min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-6">
+    <div class="max-w-6xl mx-auto space-y-6">
+      <header class="flex flex-wrap items-center justify-between gap-4 bg-slate-900 border border-slate-800 rounded-2xl p-4">
+        <div>
+          <h2 class="text-lg font-bold text-white">CMS XSTD - Xổ Số Đại Phát</h2>
+          <p id="admin-user-info" class="text-xs text-slate-400">Đang xác thực...</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <a href="https://xstddaiphat01.web.app/" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-200">
+            Trang chủ
+          </a>
+          <button type="button" id="logout-btn" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-xs font-semibold text-rose-300 cursor-pointer">
+            Đăng xuất
           </button>
         </div>
+      </header>
 
-        <form id="post-form" class="space-y-4">
-          <input type="hidden" id="editing-id" value="" />
-
-          <div>
-            <label for="post-title" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Title *
-            </label>
-            <input
-              id="post-title"
-              type="text"
-              required
-              placeholder="Ví dụ: Thống kê XSMB hôm nay - Phân tích cầu đẹp"
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white"
-            />
-          </div>
-
-          <div>
-            <label for="post-slug" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Slug *
-            </label>
-            <input
-              id="post-slug"
-              type="text"
-              required
-              placeholder="thong-ke-xsmb-hom-nay"
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white"
-            />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="post-thumb" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                Ảnh thumb (URL hoặc chọn ảnh)
-              </label>
-              <input
-                id="post-thumb"
-                type="text"
-                placeholder="https://... hoặc chọn file bên cạnh"
-                class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-3.5 py-2 text-sm text-white"
-              />
-            </div>
-
-            <div>
-              <label for="post-thumb-file" class="block text-xs font-semibold text-slate-300 mb-1.5">
-                Tải ảnh thumb từ máy
-              </label>
-              <input
-                id="post-thumb-file"
-                type="file"
-                accept="image/*"
-                class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-800 file:text-amber-300 hover:file:bg-slate-700 cursor-pointer"
-              />
-            </div>
-          </div>
-
-          <div id="thumb-preview-box" class="hidden items-center gap-3 bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-            <img id="thumb-preview-img" src="" alt="Preview thumb" class="w-20 h-14 object-cover rounded-lg border border-slate-700" />
-            <div class="min-w-0 flex-1">
-              <p class="text-xs text-slate-300 font-medium">Xem trước ảnh thumb</p>
-              <button
-                type="button"
-                id="clear-thumb-btn"
-                class="text-xs text-rose-400 hover:underline mt-0.5 cursor-pointer"
-              >
-                Xóa ảnh thumb
-              </button>
-            </div>
-          </div>
-
-          <div>
-            <label for="post-tags" class="block text-xs font-semibold text-slate-300 mb-1.5">
-              Tag (cách nhau bằng dấu phẩy)
-            </label>
-            <input
-              id="post-tags"
-              type="text"
-              placeholder="xsmb, thong ke, soi cau, dai phat"
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white"
-            />
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="post-content" class="block text-xs font-semibold text-slate-300">
-                Nội dung (Markdown, HTML) *
-              </label>
-              <button
-                type="button"
-                id="toggle-preview-btn"
-                class="text-xs text-amber-300 hover:underline cursor-pointer"
-              >
-                Xem trước nội dung
-              </button>
-            </div>
-            <textarea
-              id="post-content"
-              rows="9"
-              required
-              placeholder="Hỗ trợ **Markdown** (# tiêu đề, danh sách, link) hoặc thẻ HTML trực tiếp như <p>...</p>, <table>...</table>"
-              class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white font-mono"
-            ></textarea>
-          </div>
-
-          <div id="content-preview-box" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
-            <div class="text-xs font-semibold text-amber-300 uppercase">Xem trước (Markdown + HTML)</div>
-            <div id="content-preview-body" class="prose prose-invert max-w-none text-sm text-slate-200 space-y-2"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <span id="post-status" class="text-xs text-emerald-400"></span>
-            <button
-              type="submit"
-              id="publish-btn"
-              class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition cursor-pointer"
-            >
-              Xuất bản
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- FORM SOẠN BÀI -->
+        <section class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 id="form-heading" class="text-base font-semibold text-amber-300">Soạn Bài Viết Mới</h3>
+            <button type="button" id="reset-form-btn" class="text-xs text-slate-400 hover:text-white underline cursor-pointer">
+              Làm mới form
             </button>
           </div>
-        </form>
-      </section>
 
-      <!-- DANH SÁCH BÀI ĐÃ VIẾT -->
-      <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-semibold text-white">Danh Sách Bài Đã Viết</h3>
-          <span id="posts-count" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 bài</span>
-        </div>
+          <form id="post-form" class="space-y-4">
+            <input type="hidden" id="editing-id" value="" />
 
-        <div id="posts-list" class="space-y-3 max-h-[780px] overflow-y-auto pr-1">
-          <p class="text-xs text-slate-500">Chưa có bài viết nào.</p>
-        </div>
-      </section>
+            <div>
+              <label for="post-title" class="block text-xs font-semibold text-slate-300 mb-1.5">Title *</label>
+              <input id="post-title" type="text" required placeholder="Tiêu đề bài viết..." class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white" />
+            </div>
+
+            <div>
+              <label for="post-slug" class="block text-xs font-semibold text-slate-300 mb-1.5">Slug *</label>
+              <input id="post-slug" type="text" required placeholder="duong-dan-bai-viet" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white" />
+            </div>
+
+            <div>
+              <label for="post-thumb" class="block text-xs font-semibold text-slate-300 mb-1.5">Ảnh thumb (URL)</label>
+              <input id="post-thumb" type="url" placeholder="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white" />
+            </div>
+
+            <div>
+              <label for="post-tags" class="block text-xs font-semibold text-slate-300 mb-1.5">Tag (cách nhau bằng dấu phẩy)</label>
+              <input id="post-tags" type="text" placeholder="xsmb, thong ke, dai phat" class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white" />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="post-content" class="block text-xs font-semibold text-slate-300">Nội dung (Markdown, HTML) *</label>
+                <button type="button" id="toggle-preview-btn" class="text-xs text-amber-300 hover:underline cursor-pointer">
+                  Xem trước
+                </button>
+              </div>
+              <textarea id="post-content" rows="9" required placeholder="Nhập nội dung Markdown hoặc HTML..." class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-2.5 text-sm text-white font-mono"></textarea>
+            </div>
+
+            <div id="content-preview-box" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-2">
+              <div class="text-xs font-semibold text-amber-300 uppercase">Xem trước nội dung</div>
+              <div id="content-preview-body" class="text-sm text-slate-200 space-y-2"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span id="post-status" class="text-xs text-emerald-400"></span>
+              <button type="submit" id="publish-btn" class="px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition cursor-pointer">
+                Xuất bản
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- DANH SÁCH BÀI ĐÃ VIẾT -->
+        <section class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold text-white">Danh Sách Bài Đã Viết</h3>
+            <span id="posts-count" class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 bài</span>
+          </div>
+          <div id="posts-list" class="space-y-3 max-h-[760px] overflow-y-auto pr-1">
+            <p class="text-xs text-slate-500">Đang tải danh sách bài viết...</p>
+          </div>
+        </section>
+      </div>
     </div>
   </div>
 
-  <script>
-    const TEMP_ADMIN_PASSWORD = "DaiPhat@2026";
-    const AUTH_SESSION_KEY = "xstddaiphat_temp_admin_auth";
-    const POSTS_STORAGE_KEY = "xstddaiphat_published_posts";
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // DÁN FIREBASE CONFIG CỦA PROJECT xstddaiphat01 VÀO ĐÂY
+    const firebaseConfig = {
+      apiKey: "THAY_API_KEY_CUA_BAN",
+      authDomain: "xstddaiphat01.firebaseapp.com",
+      projectId: "xstddaiphat01",
+      storageBucket: "xstddaiphat01.firebasestorage.app",
+      messagingSenderId: "THAY_SENDER_ID",
+      appId: "THAY_APP_ID"
+    };
+
+    const ALLOWED_ADMIN_EMAIL = "kqxsmnxosodaiphat@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
 
     const authGate = document.getElementById("auth-gate");
     const cmsPanel = document.getElementById("cms-panel");
     const loginForm = document.getElementById("login-form");
+    const emailInput = document.getElementById("admin-email");
     const passwordInput = document.getElementById("admin-password");
-    const togglePasswordBtn = document.getElementById("toggle-password-btn");
+    const googleLoginBtn = document.getElementById("google-login-btn");
     const loginError = document.getElementById("login-error");
     const logoutBtn = document.getElementById("logout-btn");
+    const adminUserInfo = document.getElementById("admin-user-info");
 
     const postForm = document.getElementById("post-form");
     const formHeading = document.getElementById("form-heading");
@@ -268,10 +223,6 @@
     const titleInput = document.getElementById("post-title");
     const slugInput = document.getElementById("post-slug");
     const thumbInput = document.getElementById("post-thumb");
-    const thumbFileInput = document.getElementById("post-thumb-file");
-    const thumbPreviewBox = document.getElementById("thumb-preview-box");
-    const thumbPreviewImg = document.getElementById("thumb-preview-img");
-    const clearThumbBtn = document.getElementById("clear-thumb-btn");
     const tagsInput = document.getElementById("post-tags");
     const contentInput = document.getElementById("post-content");
     const togglePreviewBtn = document.getElementById("toggle-preview-btn");
@@ -281,8 +232,8 @@
     const publishBtn = document.getElementById("publish-btn");
     const postsList = document.getElementById("posts-list");
     const postsCount = document.getElementById("posts-count");
-    const exportJsonBtn = document.getElementById("export-json-btn");
-    const importJsonInput = document.getElementById("import-json-input");
+
+    let cachedPosts = [];
 
     function toSlug(str) {
       return String(str || "")
@@ -296,20 +247,6 @@
         .replace(/-+/g, "-");
     }
 
-    function parseTags(raw) {
-      return String(raw || "")
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean);
-    }
-
-    function renderRichContent(raw) {
-      if (window.marked && typeof window.marked.parse === "function") {
-        return window.marked.parse(String(raw || ""), { mangle: false, headerIds: false });
-      }
-      return String(raw || "");
-    }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -318,105 +255,64 @@
         .replace(/"/g, "&quot;");
     }
 
-    function getPosts() {
-      try {
-        const data = JSON.parse(localStorage.getItem(POSTS_STORAGE_KEY) || "[]");
-        return Array.isArray(data) ? data : [];
-      } catch {
-        return [];
+    function getTimestampMillis(ts) {
+      if (!ts) return 0;
+      if (typeof ts.toMillis === "function") return ts.toMillis();
+      if (typeof ts.seconds === "number") return ts.seconds * 1000;
+      return 0;
+    }
+
+    function showError(msg) {
+      loginError.textContent = msg;
+      loginError.classList.remove("hidden");
+    }
+
+    async function checkIsAdminUser(user) {
+      if (!user) return false;
+      if (user.email && user.email.toLowerCase() === ALLOWED_ADMIN_EMAIL.toLowerCase()) {
+        return true;
       }
+      const adminSnap = await getDoc(doc(db, "admins", user.uid));
+      return adminSnap.exists();
     }
 
-    function savePosts(posts) {
-      localStorage.setItem(POSTS_STORAGE_KEY, JSON.stringify(posts));
-    }
+    async function loadAdminPosts() {
+      const snap = await getDocs(collection(db, "posts"));
+      cachedPosts = snap.docs
+        .map((d) => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => getTimestampMillis(b.createdAt) - getTimestampMillis(a.createdAt));
 
-    function updateThumbPreview() {
-      const url = thumbInput.value.trim();
-      if (url) {
-        thumbPreviewImg.src = url;
-        thumbPreviewBox.classList.remove("hidden");
-        thumbPreviewBox.classList.add("flex");
-      } else {
-        thumbPreviewImg.src = "";
-        thumbPreviewBox.classList.add("hidden");
-        thumbPreviewBox.classList.remove("flex");
-      }
-    }
+      postsCount.textContent = `${cachedPosts.length} bài`;
 
-    function resetPostForm() {
-      editingIdInput.value = "";
-      postForm.reset();
-      delete slugInput.dataset.manualEdited;
-      formHeading.textContent = "Tạo Bài Viết Mới";
-      publishBtn.textContent = "Xuất bản";
-      updateThumbPreview();
-      contentPreviewBox.classList.add("hidden");
-    }
-
-    function renderPostsList() {
-      const posts = getPosts();
-      postsCount.textContent = `${posts.length} bài`;
-
-      if (!posts.length) {
-        postsList.innerHTML = '<p class="text-xs text-slate-500">Chưa có bài viết nào được xuất bản.</p>';
+      if (!cachedPosts.length) {
+        postsList.innerHTML = '<p class="text-xs text-slate-500">Chưa có bài viết nào trong Firestore.</p>';
         return;
       }
 
-      postsList.innerHTML = posts
+      postsList.innerHTML = cachedPosts
         .map((post) => {
           const tagsHtml = (post.tags || [])
-            .map((tag) => `<span class="px-2 py-0.5 rounded bg-amber-400/10 text-amber-300 text-[11px]">#${escapeHtml(tag)}</span>`)
+            .map((t) => `<span class="px-2 py-0.5 rounded bg-amber-400/10 text-amber-300 text-[11px]">#${escapeHtml(t)}</span>`)
             .join(" ");
-
-          const thumbHtml = post.thumb
-            ? `<img src="${escapeHtml(post.thumb)}" alt="${escapeHtml(post.title)}" class="w-16 h-12 object-cover rounded-lg border border-slate-700 shrink-0" />`
-            : `<div class="w-16 h-12 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center text-[10px] text-slate-500 shrink-0">No img</div>`;
-
-          const statusBadge = post.status === "published"
-            ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">Đã xuất bản</span>`
-            : `<span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-700 text-slate-300">Nháp</span>`;
 
           return `
             <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-2.5">
-              <div class="flex items-start gap-3">
-                ${thumbHtml}
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center justify-between gap-2">
-                    <h4 class="font-semibold text-sm text-white truncate">${escapeHtml(post.title)}</h4>
-                    ${statusBadge}
-                  </div>
-                  <p class="text-xs text-slate-400 truncate mt-0.5">/${escapeHtml(post.slug)}</p>
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <h4 class="font-semibold text-sm text-white truncate">${escapeHtml(post.title)}</h4>
+                  <p class="text-xs text-slate-400 truncate">/bai-viet/${escapeHtml(post.slug)}</p>
                 </div>
+                <span class="text-[11px] px-2 py-0.5 rounded-full ${post.status === "published" ? "bg-emerald-500/15 text-emerald-300" : "bg-slate-700 text-slate-300"}">
+                  ${post.status === "published" ? "Đã xuất bản" : "Nháp"}
+                </span>
               </div>
-
               ${tagsHtml ? `<div class="flex flex-wrap gap-1.5">${tagsHtml}</div>` : ""}
-
               <div class="flex items-center justify-end gap-2 pt-1 border-t border-slate-900">
-                <button
-                  type="button"
-                  data-action="toggle-status"
-                  data-id="${escapeHtml(post.id)}"
-                  class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 cursor-pointer"
-                >
-                  ${post.status === "published" ? "Ẩn bài" : "Xuất bản"}
+                <button type="button" data-action="toggle" data-id="${escapeHtml(post.id)}" class="px-2.5 py-1 rounded-lg bg-slate-800 text-xs text-slate-200 cursor-pointer">
+                  ${post.status === "published" ? "Ẩn" : "Xuất bản"}
                 </button>
-                <button
-                  type="button"
-                  data-action="edit"
-                  data-id="${escapeHtml(post.id)}"
-                  class="px-2.5 py-1 rounded-lg bg-amber-400/15 hover:bg-amber-400/25 text-xs text-amber-300 cursor-pointer"
-                >
-                  Sửa
-                </button>
-                <button
-                  type="button"
-                  data-action="delete"
-                  data-id="${escapeHtml(post.id)}"
-                  class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-xs text-rose-300 cursor-pointer"
-                >
-                  Xóa
-                </button>
+                <button type="button" data-action="edit" data-id="${escapeHtml(post.id)}" class="px-2.5 py-1 rounded-lg bg-amber-400/15 text-xs text-amber-300 cursor-pointer">Sửa</button>
+                <button type="button" data-action="delete" data-id="${escapeHtml(post.id)}" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-xs text-rose-300 cursor-pointer">Xóa</button>
               </div>
             </div>
           `;
@@ -424,32 +320,24 @@
         .join("");
 
       postsList.querySelectorAll("button[data-action]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", async () => {
           const action = btn.getAttribute("data-action");
           const id = btn.getAttribute("data-id");
-          const currentPosts = getPosts();
+          const target = cachedPosts.find((p) => p.id === id);
+          if (!target) return;
 
           if (action === "delete") {
-            const next = currentPosts.filter((p) => p.id !== id);
-            savePosts(next);
-            renderPostsList();
+            await deleteDoc(doc(db, "posts", id));
             postStatus.textContent = "Đã xóa bài viết.";
-          } else if (action === "toggle-status") {
-            const next = currentPosts.map((p) =>
-              p.id === id
-                ? {
-                    ...p,
-                    status: p.status === "published" ? "draft" : "published",
-                    updatedAt: new Date().toISOString()
-                  }
-                : p
-            );
-            savePosts(next);
-            renderPostsList();
+            await loadAdminPosts();
+          } else if (action === "toggle") {
+            await updateDoc(doc(db, "posts", id), {
+              status: target.status === "published" ? "draft" : "published",
+              updatedAt: serverTimestamp()
+            });
             postStatus.textContent = "Đã cập nhật trạng thái bài viết.";
+            await loadAdminPosts();
           } else if (action === "edit") {
-            const target = currentPosts.find((p) => p.id === id);
-            if (!target) return;
             editingIdInput.value = target.id;
             titleInput.value = target.title || "";
             slugInput.value = target.slug || "";
@@ -459,47 +347,65 @@
             contentInput.value = target.content || "";
             formHeading.textContent = "Chỉnh Sửa Bài Viết";
             publishBtn.textContent = "Cập nhật & Xuất bản";
-            updateThumbPreview();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
         });
       });
     }
 
-    function showCmsPanel() {
-      sessionStorage.setItem(AUTH_SESSION_KEY, "1");
-      authGate.classList.add("hidden");
-      cmsPanel.classList.remove("hidden");
-      renderPostsList();
-    }
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        cmsPanel.classList.add("hidden");
+        authGate.classList.remove("hidden");
+        return;
+      }
 
-    function showLoginGate() {
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-      cmsPanel.classList.add("hidden");
-      authGate.classList.remove("hidden");
-      passwordInput.value = "";
-      loginError.classList.add("hidden");
-    }
-
-    togglePasswordBtn.addEventListener("click", () => {
-      const isPassword = passwordInput.type === "password";
-      passwordInput.type = isPassword ? "text" : "password";
-      togglePasswordBtn.textContent = isPassword ? "Ẩn" : "Hiện";
-    });
-
-    loginForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (passwordInput.value.trim() === TEMP_ADMIN_PASSWORD) {
+      try {
+        const ok = await checkIsAdminUser(user);
+        if (!ok) {
+          await signOut(auth);
+          showError("Tài khoản này chưa được cấp quyền Admin trong Firestore.");
+          return;
+        }
         loginError.classList.add("hidden");
-        showCmsPanel();
-      } else {
-        loginError.classList.remove("hidden");
-        passwordInput.focus();
+        authGate.classList.add("hidden");
+        cmsPanel.classList.remove("hidden");
+        adminUserInfo.textContent = `Đăng nhập với quyền Admin: ${user.email}`;
+        await loadAdminPosts();
+      } catch (err) {
+        showError("Lỗi kiểm tra quyền Admin: " + (err.message || err));
       }
     });
 
-    logoutBtn.addEventListener("click", showLoginGate);
-    resetFormBtn.addEventListener("click", resetPostForm);
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
+      try {
+        await signInWithEmailAndPassword(auth, emailInput.value.trim(), passwordInput.value);
+      } catch (err) {
+        showError("Đăng nhập thất bại: " + (err.message || "Sai email hoặc mật khẩu."));
+      }
+    });
+
+    googleLoginBtn.addEventListener("click", async () => {
+      loginError.classList.add("hidden");
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        showError("Đăng nhập Google thất bại: " + (err.message || err));
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    resetFormBtn.addEventListener("click", () => {
+      editingIdInput.value = "";
+      postForm.reset();
+      delete slugInput.dataset.manualEdited;
+      formHeading.textContent = "Soạn Bài Viết Mới";
+      publishBtn.textContent = "Xuất bản";
+      contentPreviewBox.classList.add("hidden");
+    });
 
     titleInput.addEventListener("input", () => {
       if (!slugInput.dataset.manualEdited) {
@@ -511,119 +417,62 @@
       slugInput.dataset.manualEdited = slugInput.value.trim() ? "1" : "";
     });
 
-    thumbInput.addEventListener("input", updateThumbPreview);
-
-    clearThumbBtn.addEventListener("click", () => {
-      thumbInput.value = "";
-      thumbFileInput.value = "";
-      updateThumbPreview();
-    });
-
-    thumbFileInput.addEventListener("change", () => {
-      const file = thumbFileInput.files && thumbFileInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        thumbInput.value = String(reader.result || "");
-        updateThumbPreview();
-      };
-      reader.readAsDataURL(file);
-    });
-
     togglePreviewBtn.addEventListener("click", () => {
-      const willShow = contentPreviewBox.classList.contains("hidden");
-      if (willShow) {
-        contentPreviewBody.innerHTML = renderRichContent(contentInput.value);
+      if (contentPreviewBox.classList.contains("hidden")) {
+        contentPreviewBody.innerHTML = window.marked
+          ? window.marked.parse(contentInput.value || "", { mangle: false, headerIds: false })
+          : contentInput.value;
         contentPreviewBox.classList.remove("hidden");
       } else {
         contentPreviewBox.classList.add("hidden");
       }
     });
 
-    postForm.addEventListener("submit", (e) => {
+    postForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = titleInput.value.trim();
       const slug = toSlug(slugInput.value.trim() || title);
-      const thumb = thumbInput.value.trim();
-      const tags = parseTags(tagsInput.value);
+      const thumb = thumbInput.value.trim() || "https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg";
+      const tags = tagsInput.value.split(",").map((t) => t.trim()).filter(Boolean);
       const content = contentInput.value.trim();
+      const editId = editingIdInput.value.trim();
 
       if (!title || !slug || !content) return;
 
-      const posts = getPosts();
-      const now = new Date().toISOString();
-      const existingId = editingIdInput.value.trim();
-
-      if (existingId) {
-        const updated = posts.map((item) =>
-          item.id === existingId
-            ? {
-                ...item,
-                title,
-                slug,
-                thumb,
-                tags,
-                content,
-                status: "published",
-                updatedAt: now
-              }
-            : item
-        );
-        savePosts(updated);
-        postStatus.textContent = "Đã cập nhật và xuất bản bài viết!";
-      } else {
-        const newPost = {
-          id: "post_" + Date.now(),
-          title,
-          slug,
-          thumb,
-          tags,
-          content,
-          status: "published",
-          createdAt: now,
-          updatedAt: now
-        };
-        posts.unshift(newPost);
-        savePosts(posts);
-        postStatus.textContent = "Đã xuất bản bài viết mới!";
-      }
-
-      renderPostsList();
-      resetPostForm();
-    });
-
-    exportJsonBtn.addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(getPosts(), null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "xstddaiphat-posts.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    importJsonInput.addEventListener("change", () => {
-      const file = importJsonInput.files && importJsonInput.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || "[]"));
-          if (!Array.isArray(parsed)) throw new Error("Invalid format");
-          savePosts(parsed);
-          renderPostsList();
-          postStatus.textContent = `Đã nhập ${parsed.length} bài viết từ JSON.`;
-        } catch {
-          postStatus.textContent = "File JSON không hợp lệ.";
+      publishBtn.disabled = true;
+      try {
+        if (editId) {
+          await updateDoc(doc(db, "posts", editId), {
+            title,
+            slug,
+            thumb,
+            tags,
+            content,
+            status: "published",
+            updatedAt: serverTimestamp()
+          });
+          postStatus.textContent = "Đã cập nhật bài viết lên Firestore!";
+        } else {
+          await addDoc(collection(db, "posts"), {
+            title,
+            slug,
+            thumb,
+            tags,
+            content,
+            status: "published",
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          postStatus.textContent = "Đã xuất bản bài viết mới lên Firestore!";
         }
-        importJsonInput.value = "";
-      };
-      reader.readAsText(file);
+        resetFormBtn.click();
+        await loadAdminPosts();
+      } catch (err) {
+        postStatus.textContent = "Lỗi lưu Firestore: " + (err.message || err);
+      } finally {
+        publishBtn.disabled = false;
+      }
     });
-
-    if (sessionStorage.getItem(AUTH_SESSION_KEY) === "1") {
-      showCmsPanel();
-    }
   </script>
 </body>
 </html>
