@@ -1,0 +1,11 @@
+{
+  "name": "xsktmn-firebase-cms",
+  "engines": {
+    "node": "20"
+  },
+  "dependencies": {
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^6.0.0",
+    "marked": "^15.0.0"
+  }
+}
