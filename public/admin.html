@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị CMS - XSTD - Xổ số Đại Phát</title>
+    <link rel="icon" type="image/jpeg" href="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fefce8',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                            700: '#a16207',
+                            900: '#713f12',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Marked for Markdown preview -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #020617;
+            color: #f8fafc;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(51, 65, 85, 0.65);
+        }
+        .preview-box h1, .preview-box h2, .preview-box h3 {
+            color: #fbbf24;
+            font-weight: 700;
+            margin-top: 0.75rem;
+            margin-bottom: 0.4rem;
+        }
+        .preview-box h2 { font-size: 1.2rem; }
+        .preview-box p { margin-bottom: 0.6rem; line-height: 1.65; }
+        .preview-box ul, .preview-box ol { padding-left: 1.4rem; list-style: disc; margin-bottom: 0.6rem; }
+        .preview-box a { color: #fbbf24; text-decoration: underline; }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Màn Hình Đăng Nhập Bằng Password -->
+    <div id="auth-gate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-panel max-w-md w-full rounded-3xl p-6 sm:p-8 space-y-6 shadow-2xl border border-amber-500/30">
+            <div class="text-center space-y-2">
+                <img src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
+                     alt="avatar-xstd-xosodaiphat.jpg"
+                     class="w-16 h-16 rounded-full mx-auto object-cover border-2 border-amber-400 shadow-lg">
+                <h1 class="text-xl font-extrabold text-white">Đăng Nhập Quản Trị CMS</h1>
+                <p class="text-xs text-slate-400">XSTD - Xổ số Đại Phát • Nhập mật khẩu quản trị</p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <div class="space-y-1.5">
+                    <label for="admin-pass" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Mật khẩu</label>
+                    <div class="relative">
+                        <input id="admin-pass" name="password" type="password" required autocomplete="current-password"
+                               placeholder="Nhập mật khẩu Admin..."
+                               class="w-full px-4 py-3 pr-10 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+                        <button type="button" id="toggle-pass-btn" aria-label="Hiện/ẩn mật khẩu"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-amber-300 text-xs">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="login-error" class="hidden text-xs text-red-300 bg-red-950/70 border border-red-800/70 rounded-xl px-3 py-2 text-center"></p>
+
+                <button id="login-submit-btn" type="submit"
+                        class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Đăng nhập</span>
+                </button>
+            </form>
+
+            <div class="text-center pt-2 border-t border-slate-800">
+                <a href="https://xstddaiphat.web.app/" class="text-xs text-slate-400 hover:text-white transition">
+                    <i class="fa-solid fa-arrow-left mr-1"></i> Quay lại trang chủ
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-40 w-full glass-panel border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="https://xstddaiphat.web.app/" class="flex items-center gap-3.5 group">
+                    <div class="relative">
+                        <img src="https://cdn.upanhlaylink.com/i/XxkPTjYE.jpg"
+                             alt="avatar-xstd-xosodaiphat.jpg"
+                             class="w-11 h-11 rounded-full object-cover border-2 border-amber-500/80 group-hover:scale-105 transition-transform duration-300 shadow-lg shadow-amber-500/20">
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-lg font-bold tracking-tight text-white group-hover:text-amber-400 transition-colors">CMS XSTD - Xổ số Đại Phát</span>
+                        <span class="text-xs text-emerald-400 flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check text-[10px]"></i> Kết nối Firestore &amp; Cloud Functions
+                        </span>
+                    </div>
+                </a>
+
+                <div class="flex items-center gap-2.5">
+                    <a href="https://xstddaiphat.web.app/"
+                       class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-xs sm:text-sm font-semibold text-slate-200 hover:text-amber-300 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Trang chủ</span>
+                    </a>
+                    <button type="button" id="logout-btn"
+                            class="px-3.5 py-2 rounded-xl bg-red-950/60 border border-red-800/60 hover:bg-red-900/70 text-xs sm:text-sm font-semibold text-red-300 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Khóa màn hình</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main CMS -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Form Xuất Bản (7 Cols) -->
+            <form id="cms-form" class="lg:col-span-7 glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+                <div class="border-b border-slate-800 pb-4 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h1 class="text-2xl font-bold text-white">Tạo &amp; Xuất Bản Bài Viết</h1>
+                        <p class="text-xs text-slate-400 mt-1">Lưu vào Firestore qua <code class="text-amber-300">/api/posts</code> &amp; tạo trang SEO tại <code class="text-amber-300">/bai-viet/&lt;slug&gt;</code></p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                        Markdown &amp; HTML
+                    </span>
+                </div>
+
+                <!-- Tiêu đề -->
+                <div class="space-y-1.5">
+                    <label for="post-title" class="block text-sm font-semibold text-slate-200">Tiêu đề <span class="text-amber-400">*</span></label>
+                    <input id="post-title" type="text" required
+                           placeholder="VD: Kinh nghiệm theo dõi kết quả xổ số Thủ Đô lúc 18h15 mỗi chiều..."
+                           class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+                </div>
+
+                <!-- Slug -->
+                <div class="space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <label for="post-slug" class="block text-sm font-semibold text-slate-200">Slug <span class="text-amber-400">*</span></label>
+                        <button type="button" id="auto-slug-btn" class="text-xs text-amber-400 hover:underline">Tự tạo từ tiêu đề</button>
+                    </div>
+                    <input id="post-slug" type="text" required
+                           placeholder="kinh-nghiem-theo-doi-ket-qua-xo-so-thu-do"
+                           class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm font-mono text-amber-200">
+                </div>
+
+                <!-- Link ảnh thumb & Tag -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label for="post-thumb" class="block text-sm font-semibold text-slate-200">Link ảnh thumb</label>
+                        <input id="post-thumb" type="url" value="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg"
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="post-tag" class="block text-sm font-semibold text-slate-200">Tag</label>
+                        <input id="post-tag" type="text" value="XSTD - Xổ số Đại Phát" placeholder="VD: Kinh Nghiệm, XSTD..."
+                               class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+                    </div>
+                </div>
+
+                <!-- Định dạng nội dung: Markdown / HTML -->
+                <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <label for="post-content" class="block text-sm font-semibold text-slate-200">Nội dung <span class="text-amber-400">*</span></label>
+                        <div class="inline-flex rounded-xl bg-slate-900 p-1 border border-slate-700">
+                            <button type="button" data-format="markdown" class="format-btn px-3 py-1 rounded-lg text-xs font-bold bg-amber-400 text-slate-950">
+                                Markdown
+                            </button>
+                            <button type="button" data-format="html" class="format-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white">
+                                HTML
+                            </button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="post-format" value="markdown">
+
+                    <textarea id="post-content" rows="8" required
+                              placeholder="Nhập nội dung bài viết theo định dạng Markdown hoặc HTML..."
+                              class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white leading-relaxed"></textarea>
+                </div>
+
+                <!-- Nút xuất bản -->
+                <div class="pt-2 flex flex-wrap items-center gap-3">
+                    <button id="publish-btn" type="submit"
+                            class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition flex items-center gap-2 shadow-lg shadow-amber-500/20">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Xuất bản</span>
+                    </button>
+                    <a href="https://xstddaiphat.web.app/#bai-viet-lien-quan"
+                       class="px-5 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-amber-400 text-sm font-semibold text-slate-200 transition">
+                        Về trang chủ xem bài
+                    </a>
+                </div>
+            </form>
+
+            <!-- Xem Trước Trực Tiếp (5 Cols) -->
+            <div class="lg:col-span-5 glass-panel rounded-3xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-eye text-amber-400"></i>
+                        <span>Xem trước bài viết</span>
+                    </h2>
+                    <span id="preview-format-label" class="text-xs font-mono text-amber-300">MARKDOWN</span>
+                </div>
+
+                <div class="rounded-2xl overflow-hidden bg-slate-900 border border-slate-800">
+                    <img id="preview-thumb" src="https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg" alt="blog.jpg"
+                         onerror="this.src='https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg'"
+                         class="w-full aspect-video object-cover">
+                    <div class="p-4 space-y-2">
+                        <div class="flex items-center justify-between text-xs">
+                            <span id="preview-tag" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 font-semibold">XSTD - Xổ số Đại Phát</span>
+                            <span id="preview-slug" class="font-mono text-slate-400 truncate max-w-[180px]">/bai-viet/slug-bai-viet</span>
+                        </div>
+                        <h3 id="preview-title" class="text-lg font-bold text-white">Tiêu đề bài viết</h3>
+                        <div id="preview-content" class="preview-box text-xs text-slate-300 max-h-60 overflow-y-auto pt-1"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Danh Sách Bài Viết Trên Firestore -->
+        <section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div>
+                    <h2 class="text-xl font-bold text-white">Bài Viết Đã Xuất Bản Trên Firestore</h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Mọi người dùng (kể cả ẩn danh) và Googlebot đều truy cập được qua đường dẫn bài viết</p>
+                </div>
+                <span id="cms-list-count" class="text-xs font-semibold text-amber-300">Đang tải...</span>
+            </div>
+
+            <div id="cms-posts-list" class="divide-y divide-slate-800/80">
+                <p class="py-6 text-center text-sm text-slate-400">Đang tải danh sách bài viết...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="border-t border-slate-800/80 bg-slate-950/80 py-6 text-slate-400 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-slate-500">&copy; 2026 XSTD - Xổ số Đại Phát. All rights reserved.</p>
+            <div class="flex items-center space-x-3">
+                <a href="https://www.pinterest.com/xstddaiphat/" target="_blank" rel="noopener noreferrer"
+                   class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="Pinterest">
+                    <i class="fa-brands fa-pinterest"></i>
+                </a>
+                <a href="https://www.twitch.tv/xstddaiphat" target="_blank" rel="noopener noreferrer"
+                   class="p-2 rounded-lg bg-slate-900 border border-slate-800 hover:border-amber-500/50 hover:text-amber-400 transition" title="Twitch">
+                    <i class="fa-brands fa-twitch"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const AUTH_SESSION_KEY = 'xstd_cms_auth_ok';
+        const DEFAULT_THUMB = 'https://cdn.upanhlaylink.com/i/SCAqUi8R.jpg';
+
+        function toSlug(text = '') {
+            return String(text || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd')
+                .replace(/[^a-z0-9\s-]/g, '')
+                .trim()
+                .replace(/\s+/g, '-')
+                .replace(/-+/g, '-');
+        }
+
+        function escapeHtml(str = '') {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function showToast(msg, isError = false) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl bg-slate-900 border ${
+                isError ? 'border-red-500/50 text-red-300' : 'border-amber-500/40 text-amber-300'
+            } text-xs font-semibold shadow-2xl flex items-center gap-2`;
+            toast.innerHTML = `<i class="fa-solid ${isError ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${escapeHtml(msg)}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3500);
+        }
+
+        function updatePreview() {
+            const title = document.getElementById('post-title').value.trim() || 'Tiêu đề bài viết';
+            const slug = toSlug(document.getElementById('post-slug').value.trim()) || 'slug-bai-viet';
+            const thumb = document.getElementById('post-thumb').value.trim() || DEFAULT_THUMB;
+            const tag = document.getElementById('post-tag').value.trim() || 'XSTD - Xổ số Đại Phát';
+            const format = document.getElementById('post-format').value;
+            const rawContent = document.getElementById('post-content').value;
+
+            document.getElementById('preview-title').textContent = title;
+            document.getElementById('preview-slug').textContent = `/bai-viet/${slug}`;
+            document.getElementById('preview-thumb').src = thumb;
+            document.getElementById('preview-tag').textContent = tag;
+            document.getElementById('preview-format-label').textContent = format.toUpperCase();
+
+            const previewContent = document.getElementById('preview-content');
+            if (format === 'html') {
+                previewContent.innerHTML = rawContent || '<p class="text-slate-500 italic">Xem trước nội dung HTML...</p>';
+            } else {
+                previewContent.innerHTML = rawContent
+                    ? (window.marked ? marked.parse(rawContent) : escapeHtml(rawContent))
+                    : '<p class="text-slate-500 italic">Xem trước nội dung Markdown...</p>';
+            }
+        }
+
+        function renderCmsList(posts) {
+            const listEl = document.getElementById('cms-posts-list');
+            const countEl = document.getElementById('cms-list-count');
+            const items = Array.isArray(posts) ? posts : [];
+            countEl.textContent = `${items.length} bài viết`;
+
+            if (items.length === 0) {
+                listEl.innerHTML = '<p class="py-6 text-center text-sm text-slate-400">Chưa có bài viết nào trên Firestore.</p>';
+                return;
+            }
+
+            listEl.innerHTML = items.map((post) => {
+                const slug = toSlug(post.slug || post.id || '');
+                const articleUrl = `/bai-viet/${encodeURIComponent(slug)}`;
+                return `
+                    <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5 min-w-0">
+                            <img src="${escapeHtml(post.thumb || DEFAULT_THUMB)}"
+                                 alt="blog.jpg"
+                                 onerror="this.src='${DEFAULT_THUMB}'"
+                                 class="w-16 h-12 rounded-lg object-cover border border-slate-800 flex-shrink-0">
+                            <div class="min-w-0">
+                                <a href="${articleUrl}" target="_blank" rel="noopener noreferrer"
+                                   class="text-sm font-bold text-white hover:text-amber-300 transition truncate block">
+                                    ${escapeHtml(post.title)}
+                                </a>
+                                <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mt-0.5">
+                                    <span class="text-amber-400 font-semibold">${escapeHtml(post.tag || 'XSTD')}</span>
+                                    <span>•</span>
+                                    <a href="${articleUrl}" target="_blank" rel="noopener noreferrer"
+                                       class="font-mono text-[11px] text-slate-300 hover:text-amber-300 underline truncate max-w-[220px]">
+                                        ${escapeHtml(articleUrl)}
+                                    </a>
+                                    <span>•</span>
+                                    <span class="uppercase text-[10px] px-1.5 py-0.5 rounded bg-slate-900 border border-slate-700">
+                                        ${escapeHtml(post.format || 'markdown')}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 self-end sm:self-center">
+                            <a href="${articleUrl}" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 hover:border-amber-400 text-amber-300 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-up-right-from-square"></i>
+                                <span>Xem trang</span>
+                            </a>
+                            <button type="button" data-slug="${escapeHtml(slug)}"
+                                    class="delete-post-btn px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-800/60 text-red-300 hover:bg-red-900/70 text-xs font-semibold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-trash"></i>
+                                <span>Xóa</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            listEl.querySelectorAll('.delete-post-btn').forEach((btn) => {
+                btn.addEventListener('click', async () => {
+                    const slug = btn.getAttribute('data-slug');
+                    if (!slug) return;
+                    btn.disabled = true;
+                    try {
+                        const res = await fetch(`/api/posts?slug=${encodeURIComponent(slug)}`, {
+                            method: 'DELETE',
+                            credentials: 'same-origin'
+                        });
+                        const data = await res.json().catch(() => ({}));
+                        if (res.status === 401) {
+                            sessionStorage.removeItem(AUTH_SESSION_KEY);
+                            document.getElementById('auth-gate').classList.remove('hidden');
+                            showToast('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.', true);
+                            return;
+                        }
+                        if (!res.ok || !data.ok) {
+                            throw new Error(data.error || 'Không thể xóa bài viết');
+                        }
+                        showToast('Đã xóa bài viết khỏi Firestore.');
+                        await loadPosts();
+                    } catch (err) {
+                        showToast(err.message || 'Lỗi khi xóa bài viết', true);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                });
+            });
+        }
+
+        async function loadPosts() {
+            const listEl = document.getElementById('cms-posts-list');
+            try {
+                const res = await fetch('/api/posts', {
+                    method: 'GET',
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' }
+                });
+                const data = await res.json();
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.error || 'Không thể tải danh sách bài viết');
+                }
+                renderCmsList(data.posts || []);
+            } catch (err) {
+                listEl.innerHTML = `<p class="py-6 text-center text-sm text-amber-300">${escapeHtml(err.message || 'Lỗi tải dữ liệu')}</p>`;
+                document.getElementById('cms-list-count').textContent = '0 bài viết';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const authGate = document.getElementById('auth-gate');
+            const loginForm = document.getElementById('login-form');
+            const loginError = document.getElementById('login-error');
+            const loginSubmitBtn = document.getElementById('login-submit-btn');
+            const passInput = document.getElementById('admin-pass');
+
+            document.getElementById('toggle-pass-btn').addEventListener('click', () => {
+                passInput.type = passInput.type === 'password' ? 'text' : 'password';
+            });
+
+            if (sessionStorage.getItem(AUTH_SESSION_KEY) === '1') {
+                authGate.classList.add('hidden');
+            }
+
+            loginForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                loginError.classList.add('hidden');
+
+                const password = passInput.value;
+                if (!password) return;
+
+                loginSubmitBtn.disabled = true;
+                loginSubmitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang kiểm tra...</span>';
+
+                try {
+                    const res = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ password })
+                    });
+
+                    const data = await res.json().catch(() => ({}));
+                    if (!res.ok || !data.ok) {
+                        loginError.textContent = data.error || 'Mật khẩu không chính xác.';
+                        loginError.classList.remove('hidden');
+                        return;
+                    }
+
+                    sessionStorage.setItem(AUTH_SESSION_KEY, '1');
+                    passInput.value = '';
+                    authGate.classList.add('hidden');
+                    showToast('Đăng nhập CMS thành công!');
+                    await loadPosts();
+                } catch {
+                    loginError.textContent = 'Không thể kết nối tới /api/login. Hãy kiểm tra Firebase deploy & secret.';
+                    loginError.classList.remove('hidden');
+                } finally {
+                    loginSubmitBtn.disabled = false;
+                    loginSubmitBtn.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i><span>Đăng nhập</span>';
+                }
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                sessionStorage.removeItem(AUTH_SESSION_KEY);
+                passInput.value = '';
+                authGate.classList.remove('hidden');
+            });
+
+            const titleInput = document.getElementById('post-title');
+            const slugInput = document.getElementById('post-slug');
+            const thumbInput = document.getElementById('post-thumb');
+            const tagInput = document.getElementById('post-tag');
+            const contentInput = document.getElementById('post-content');
+            const formatInput = document.getElementById('post-format');
+            const form = document.getElementById('cms-form');
+            const publishBtn = document.getElementById('publish-btn');
+
+            let slugManuallyEdited = false;
+
+            titleInput.addEventListener('input', () => {
+                if (!slugManuallyEdited) {
+                    slugInput.value = toSlug(titleInput.value);
+                }
+                updatePreview();
+            });
+
+            slugInput.addEventListener('input', () => {
+                slugManuallyEdited = true;
+                slugInput.value = toSlug(slugInput.value);
+                updatePreview();
+            });
+
+            document.getElementById('auto-slug-btn').addEventListener('click', () => {
+                slugManuallyEdited = false;
+                slugInput.value = toSlug(titleInput.value);
+                updatePreview();
+            });
+
+            [thumbInput, tagInput, contentInput].forEach((el) => {
+                el.addEventListener('input', updatePreview);
+            });
+
+            document.querySelectorAll('.format-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const fmt = btn.getAttribute('data-format');
+                    formatInput.value = fmt;
+
+                    document.querySelectorAll('.format-btn').forEach((b) => {
+                        const active = b.getAttribute('data-format') === fmt;
+                        b.classList.toggle('bg-amber-400', active);
+                        b.classList.toggle('text-slate-950', active);
+                        b.classList.toggle('text-slate-300', !active);
+                    });
+
+                    contentInput.placeholder = fmt === 'html'
+                        ? '<p>Nhập nội dung <strong>HTML</strong> tại đây...</p>'
+                        : 'Nhập nội dung **Markdown** tại đây...';
+                    updatePreview();
+                });
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+
+                const title = titleInput.value.trim();
+                const slug = toSlug(slugInput.value || title);
+                const thumb = thumbInput.value.trim() || DEFAULT_THUMB;
+                const tag = tagInput.value.trim() || 'XSTD - Xổ số Đại Phát';
+                const format = formatInput.value;
+                const content = contentInput.value.trim();
+
+                if (!title || !slug || !content) return;
+
+                publishBtn.disabled = true;
+                publishBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang xuất bản...</span>';
+
+                try {
+                    const res = await fetch('/api/posts', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'same-origin',
+                        body: JSON.stringify({ title, slug, thumb, tag, format, content })
+                    });
+
+                    const data = await res.json().catch(() => ({}));
+                    if (res.status === 401) {
+                        sessionStorage.removeItem(AUTH_SESSION_KEY);
+                        authGate.classList.remove('hidden');
+                        showToast('Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.', true);
+                        return;
+                    }
+                    if (!res.ok || !data.ok) {
+                        throw new Error(data.error || 'Không thể xuất bản bài viết');
+                    }
+
+                    form.reset();
+                    thumbInput.value = DEFAULT_THUMB;
+                    tagInput.value = 'XSTD - Xổ số Đại Phát';
+                    formatInput.value = 'markdown';
+                    slugManuallyEdited = false;
+                    updatePreview();
+
+                    showToast(`Đã xuất bản bài viết tại /bai-viet/${slug}!`);
+                    await loadPosts();
+                } catch (err) {
+                    showToast(err.message || 'Lỗi khi xuất bản bài viết', true);
+                } finally {
+                    publishBtn.disabled = false;
+                    publishBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Xuất bản</span>';
+                }
+            });
+
+            updatePreview();
+            loadPosts();
+        });
+    </script>
+</body>
+</html>
