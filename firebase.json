@@ -1,0 +1,24 @@
+{
+  "hosting": {
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/login",
+        "function": "login"
+      },
+      {
+        "source": "/api/posts",
+        "function": "postsApi"
+      },
+      {
+        "source": "/bai-viet/**",
+        "function": "articlePage"
+      }
+    ]
+  }
+}
