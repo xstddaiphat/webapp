@@ -1,24 +1,15 @@
 {
   "hosting": {
-    "public": "public",
+    "public": ".",
     "ignore": [
       "firebase.json",
+      ".firebaserc",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/.git/**"
     ],
-    "rewrites": [
-      {
-        "source": "/api/login",
-        "function": "login"
-      },
-      {
-        "source": "/api/posts",
-        "function": "postsApi"
-      },
-      {
-        "source": "/bai-viet/**",
-        "function": "articlePage"
-      }
-    ]
+    "cleanUrls": true,
+    "trailingSlash": false
   }
 }
+  
